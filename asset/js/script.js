@@ -6,13 +6,14 @@ function showOnLoad(element) {
 showOnLoad(document.getElementById("heroTitle"));
 showOnLoad(document.getElementById("hero-text"));
 showOnLoad(document.querySelector(".eyebrow-hero"));
+showOnLoad(document.querySelector(".hero-location"));
 
 
 const navbarContainer = document.querySelector('.navbar .container-fluid');
 
 function navbarcolor(scroll) {
   if (scroll >= 500) {
-    navbarContainer.style.backgroundColor = '#1259fc';
+    navbarContainer.style.backgroundColor = 'rgba(8, 24, 38, .92)';
   } else {
     navbarContainer.style.backgroundColor = 'rgba(8, 24, 38, .62)';
   }
@@ -44,6 +45,7 @@ navbarcolor(window.scrollY);
         progressFill.style.transform = `scaleX(${progress})`;
         progressTrack.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
       }
+
 var carousel = function carousel() {
       swiper = new Swiper('.mySwiper', {
         centeredSlides: true,
@@ -76,18 +78,63 @@ var carousel = function carousel() {
 const packageModal = document.getElementById("packageModal");
 
 packageModal.addEventListener("show.bs.modal", (event) => {
-  const packageCard = event.relatedTarget.closest(".package-card");
+  const packageCard = event.relatedTarget ? event.relatedTarget.closest(".package-card") : null;
+  if (!packageCard) return;
+
+  const cardImage = packageCard.querySelector(".package-img");
+  const detailLines = (packageCard.dataset.detail || "").split("\n");
+  const modalImage = document.getElementById("packageModalImage");
+
+  modalImage.src = cardImage.getAttribute("src");
+  modalImage.alt = cardImage.getAttribute("alt") || packageCard.querySelector(".package-title").textContent;
+  document.getElementById("packageModalDestination").textContent =
+    packageCard.dataset.destination || "Indonesia";
   document.getElementById("packageModalTitle").textContent =
     packageCard.querySelector(".package-title").textContent;
   document.getElementById("packageModalDuration").textContent =
     packageCard.querySelector(".package-durasi").textContent;
   document.getElementById("packageModalDescription").textContent =
     packageCard.querySelector(".package-description").textContent.trim();
-  document.getElementById("packageModalDetail").textContent =
-    packageCard.dataset.detail;
+  document.getElementById("packageModalItinerary").textContent =
+    detailLines[0] || "";
+  document.getElementById("packageModalIncluded").textContent =
+    (detailLines[1] || "").replace(/^Termasuk:\s*/i, "");
+  document.getElementById("packageModalExcluded").textContent =
+    (detailLines[2] || "").replace(/^Tidak termasuk:\s*/i, "");
   document.getElementById("packageModalPrice").textContent =
     packageCard.querySelector(".package-harga").textContent;
 });
+
+const galleryModal = document.getElementById("galleryModal");
+
+if (galleryModal) {
+  galleryModal.addEventListener("show.bs.modal", (event) => {
+    const trigger = event.relatedTarget;
+    if (!trigger) return;
+
+    const modalImg = document.getElementById("galleryModalImage");
+    modalImg.src = trigger.dataset.img || "";
+    modalImg.alt = trigger.dataset.title || "Foto galeri JelajahNusa";
+    document.getElementById("galleryModalTitle").textContent = trigger.dataset.title || "";
+    document.getElementById("galleryModalLocation").textContent = trigger.dataset.location || "";
+    document.getElementById("galleryModalCaption").textContent = trigger.dataset.caption || "";
+  });
+}
+
+const morePackages = document.getElementById("morePackages");
+const togglePackagesButton = document.getElementById("togglePackagesButton");
+
+if (morePackages && togglePackagesButton) {
+  morePackages.addEventListener("show.bs.collapse", () => {
+    togglePackagesButton.textContent = "Tampilkan Lebih Sedikit";
+    requestAnimationFrame(() => morePackages.classList.add("is-open"));
+  });
+
+  morePackages.addEventListener("hide.bs.collapse", () => {
+    togglePackagesButton.textContent = "Lihat Semua";
+    morePackages.classList.remove("is-open");
+  });
+}
 
 const formBooking = document.getElementById("formBooking");
 const bookingModal = document.getElementById("exampleModal");
@@ -98,7 +145,10 @@ const inputNama = document.getElementById("nama");
 const inputPaket = document.getElementById("paket");
 const inputJumlah = document.getElementById("jumlah");
 const inputDate = document.getElementById("berangkat");
-const pesanError = document.getElementById("pesanError");
+const namaError = document.getElementById("namaError");
+const paketError = document.getElementById("paketError");
+const jumlahError = document.getElementById("jumlahError");
+const berangkatError = document.getElementById("berangkatError");
 
 const outNama = document.getElementById("outNama");
 const outPaket = document.getElementById("outPaket");
@@ -108,10 +158,73 @@ const outPeserta = document.getElementById("outPeserta");
 const outHarga = document.getElementById("outHarga");
 const outTotal = document.getElementById("outTotal");
 
+const bookingFields = [
+  { input: inputNama, error: namaError },
+  { input: inputPaket, error: paketError },
+  { input: inputJumlah, error: jumlahError },
+  { input: inputDate, error: berangkatError }
+];
+
+function setFieldError(input, errorElement, message) {
+  errorElement.textContent = message;
+  errorElement.classList.toggle("d-block", Boolean(message));
+  if (message) {
+    input.setAttribute("aria-invalid", "true");
+  } else {
+    input.removeAttribute("aria-invalid");
+  }
+}
+
+function getBookingFieldError(input) {
+  if (input === inputNama) {
+    if (input.value.trim() === "") return "Nama pemesan wajib diisi.";
+    if (input.value.trim().length < 3) return "Nama pemesan minimal 3 karakter.";
+  }
+
+  if (input === inputPaket && input.value === "") {
+    return "Silakan pilih paket wisata.";
+  }
+
+  if (input === inputJumlah) {
+    const jumlah = Number(input.value);
+    if (input.value === "") return "Jumlah orang wajib diisi.";
+    if (!Number.isInteger(jumlah) || jumlah < 1) {
+      return "Jumlah orang harus bilangan bulat minimal 1.";
+    }
+    if (jumlah > 20) return "Jumlah orang tidak boleh lebih dari 20.";
+  }
+
+  if (input === inputDate) {
+    if (input.value === "") return "Tanggal berangkat wajib diisi.";
+    if (input.value < getTanggalHariIni()) {
+      return "Tanggal berangkat tidak boleh sebelum hari ini.";
+    }
+  }
+
+  return "";
+}
+
+function clearBookingErrors() {
+  bookingFields.forEach(({ input, error }) => setFieldError(input, error, ""));
+}
+
+bookingFields.forEach(({ input, error }) => {
+  const eventName = input.type === "date" || input.tagName === "SELECT" ? "change" : "input";
+  input.addEventListener(eventName, function () {
+    const message = getBookingFieldError(input);
+    if (!message) setFieldError(input, error, "");
+  });
+});
+
 tombolBookingPaket.addEventListener("click", function () {
-  inputPaket.value = document.getElementById("packageModalTitle").textContent.trim();
-  pesanError.classList.add("d-none");
-  pesanError.replaceChildren();
+  const selectedPaket = document.getElementById("packageModalTitle").textContent.trim();
+  inputPaket.value = selectedPaket;
+  clearBookingErrors();
+
+  if (typeof resPaket !== "undefined" && resPaket) {
+    resPaket.value = selectedPaket;
+    updateReservasiSummary();
+  }
 
   packageModal.addEventListener("hidden.bs.modal", function () {
     bootstrap.Modal.getOrCreateInstance(bookingModal).show();
@@ -124,7 +237,11 @@ const dataPaket = {
   "Bali Escape": { durasi: "3 Hari 2 Malam", harga: 2450000 },
   "Bromo Sunrise Trip": { durasi: "2 Hari 1 Malam", harga: 1350000 },
   "Raja Ampat Discovery": { durasi: "4 Hari 3 Malam", harga: 5750000 },
-  "Labuan Bajo Explorer": { durasi: "3 Hari 2 Malam", harga: 3950000 }
+  "Labuan Bajo Explorer": { durasi: "3 Hari 2 Malam", harga: 3950000 },
+  "Bali Highland & Temple": { durasi: "2 Hari 1 Malam", harga: 1850000 },
+  "Bromo & Kawah Ijen": { durasi: "3 Hari 2 Malam", harga: 2250000 },
+  "Raja Ampat Wayag Trip": { durasi: "5 Hari 4 Malam", harga: 6900000 },
+  "Padar & Flores Sailing": { durasi: "4 Hari 3 Malam", harga: 4650000 }
 };
 
 function formatRupiah(angka) {
@@ -156,51 +273,15 @@ formBooking.addEventListener("submit", function (event) {
   const paket = inputPaket.value;
   const jumlah = Number(inputJumlah.value);
   const tanggal = inputDate.value;
-  const daftarError = [];
   let firstInvalidField = null;
 
-  if (nama === "") {
-    daftarError.push("Nama pemesan wajib diisi.");
-    firstInvalidField = firstInvalidField || inputNama;
-  } else if (nama.length < 3) {
-    daftarError.push("Nama pemesan minimal 3 karakter.");
-    firstInvalidField = firstInvalidField || inputNama;
-  }
+  bookingFields.forEach(({ input, error }) => {
+    const message = getBookingFieldError(input);
+    setFieldError(input, error, message);
+    if (message && !firstInvalidField) firstInvalidField = input;
+  });
 
-  if (paket === "") {
-    daftarError.push("Paket wajib dipilih.");
-    firstInvalidField = firstInvalidField || inputPaket;
-  }
-
-  if (inputJumlah.value === "") {
-    daftarError.push("Jumlah orang wajib diisi.");
-    firstInvalidField = firstInvalidField || inputJumlah;
-  } else if (!Number.isInteger(jumlah) || jumlah < 1) {
-    daftarError.push("Jumlah orang harus bilangan bulat minimal 1.");
-    firstInvalidField = firstInvalidField || inputJumlah;
-  } else if (jumlah > 20) {
-    daftarError.push("Jumlah orang tidak boleh lebih dari 20.");
-    firstInvalidField = firstInvalidField || inputJumlah;
-  }
-
-  if (tanggal === "") {
-    daftarError.push("Tanggal berangkat wajib diisi.");
-    firstInvalidField = firstInvalidField || inputDate;
-  } else if (tanggal < getTanggalHariIni()) {
-    daftarError.push("Tanggal berangkat tidak boleh sebelum hari ini.");
-    firstInvalidField = firstInvalidField || inputDate;
-  }
-
-  if (daftarError.length > 0) {
-    const errorList = document.createElement("ul");
-    errorList.className = "mb-0";
-    daftarError.forEach(function (message) {
-      const item = document.createElement("li");
-      item.textContent = message;
-      errorList.append(item);
-    });
-    pesanError.replaceChildren(errorList);
-    pesanError.classList.remove("d-none");
+  if (firstInvalidField) {
     firstInvalidField.focus();
     return;
   }
@@ -216,10 +297,176 @@ formBooking.addEventListener("submit", function (event) {
   outHarga.textContent = formatRupiah(detail.harga);
   outTotal.textContent = formatRupiah(total);
 
-  pesanError.classList.add("d-none");
-  pesanError.replaceChildren();
+  clearBookingErrors();
   bookingModal.addEventListener("hidden.bs.modal", function () {
     bootstrap.Modal.getOrCreateInstance(invoiceModal).show();
   }, { once: true });
   bootstrap.Modal.getOrCreateInstance(bookingModal).hide();
 });
+
+const kontakForm = document.querySelector(".kontak-form");
+const kontakFields = [
+  { input: document.getElementById("kontakNama"), error: document.getElementById("kontakNamaError"), label: "Nama lengkap" },
+  { input: document.getElementById("kontakEmail"), error: document.getElementById("kontakEmailError"), label: "Alamat email" },
+  { input: document.getElementById("kontakSubjek"), error: document.getElementById("kontakSubjekError"), label: "Subjek" },
+  { input: document.getElementById("kontakPesan"), error: document.getElementById("kontakPesanError"), label: "Pesan" }
+];
+
+function getKontakFieldError(input, label) {
+  if (input.value.trim() === "") return label + " wajib diisi.";
+  if (input.id === "kontakNama" && input.value.trim().length < 3) {
+    return "Nama lengkap minimal 3 karakter.";
+  }
+  if (input.type === "email" && !input.validity.valid) {
+    return "Masukkan alamat email yang valid.";
+  }
+  return "";
+}
+
+kontakFields.forEach(({ input, error, label }) => {
+  input.addEventListener("input", function () {
+    const message = getKontakFieldError(input, label);
+    if (!message) setFieldError(input, error, "");
+  });
+});
+
+kontakForm.addEventListener("submit", function (event) {
+  let firstInvalidField = null;
+
+  kontakFields.forEach(({ input, error, label }) => {
+    const message = getKontakFieldError(input, label);
+    setFieldError(input, error, message);
+    if (message && !firstInvalidField) firstInvalidField = input;
+  });
+
+  if (firstInvalidField) {
+    event.preventDefault();
+    firstInvalidField.focus();
+  }
+});
+
+const formReservasi = document.getElementById("formReservasi");
+const resNama = document.getElementById("resNama");
+const resEmail = document.getElementById("resEmail");
+const resTelepon = document.getElementById("resTelepon");
+const resPaket = document.getElementById("resPaket");
+const resJumlah = document.getElementById("resJumlah");
+const resBerangkat = document.getElementById("resBerangkat");
+const resCatatan = document.getElementById("resCatatan");
+const reservasiStatus = document.getElementById("reservasiStatus");
+
+const resSummaryPaket = document.getElementById("resSummaryPaket");
+const resSummaryTotal = document.getElementById("resSummaryTotal");
+
+const reservasiFields = [
+  { input: resNama, error: document.getElementById("resNamaError") },
+  { input: resEmail, error: document.getElementById("resEmailError") },
+  { input: resTelepon, error: document.getElementById("resTeleponError") },
+  { input: resPaket, error: document.getElementById("resPaketError") },
+  { input: resJumlah, error: document.getElementById("resJumlahError") },
+  { input: resBerangkat, error: document.getElementById("resBerangkatError") }
+];
+
+function updateReservasiSummary() {
+  if (!resPaket || !resSummaryPaket) return;
+  const paket = resPaket.value;
+  const detail = dataPaket[paket];
+
+  if (!detail) {
+    resSummaryPaket.textContent = "Belum dipilih";
+    resSummaryTotal.textContent = "Rp 0";
+    return;
+  }
+
+  const jumlah = Number(resJumlah.value);
+  const jumlahValid = Number.isInteger(jumlah) && jumlah >= 1 && jumlah <= 20;
+  const total = jumlahValid ? detail.harga * jumlah : detail.harga;
+
+  resSummaryPaket.textContent = paket + " (" + detail.durasi + ")";
+  resSummaryTotal.textContent = formatRupiah(total);
+}
+
+function getReservasiFieldError(input) {
+  if (input === resNama) {
+    if (input.value.trim() === "") return "Nama lengkap wajib diisi.";
+    if (input.value.trim().length < 3) return "Nama lengkap minimal 3 karakter.";
+  }
+  if (input === resEmail) {
+    if (input.value.trim() === "") return "Email wajib diisi.";
+    if (!input.validity.valid) return "Masukkan alamat email yang valid.";
+  }
+  if (input === resTelepon) {
+    const nomor = input.value.trim();
+    if (nomor === "") return "Nomor telepon wajib diisi.";
+    if (!/^[\d+\-\s()]{8,20}$/.test(nomor)) return "Masukkan nomor telepon yang valid.";
+  }
+  if (input === resPaket && input.value === "") {
+    return "Silakan pilih paket wisata.";
+  }
+  if (input === resJumlah) {
+    const jumlah = Number(input.value);
+    if (input.value === "") return "Jumlah peserta wajib diisi.";
+    if (!Number.isInteger(jumlah) || jumlah < 1) return "Jumlah peserta minimal 1 orang.";
+    if (jumlah > 20) return "Jumlah peserta maksimal 20 orang.";
+  }
+  if (input === resBerangkat) {
+    if (input.value === "") return "Tanggal keberangkatan wajib diisi.";
+    if (input.value < getTanggalHariIni()) {
+      return "Tanggal keberangkatan tidak boleh sebelum hari ini.";
+    }
+  }
+  return "";
+}
+
+if (formReservasi && resBerangkat) {
+  resBerangkat.min = getTanggalHariIni();
+  updateReservasiSummary();
+
+  resPaket.addEventListener("change", updateReservasiSummary);
+  resJumlah.addEventListener("input", updateReservasiSummary);
+
+  reservasiFields.forEach(({ input, error }) => {
+    const eventName = input.type === "date" || input.tagName === "SELECT" ? "change" : "input";
+    input.addEventListener(eventName, function () {
+      const message = getReservasiFieldError(input);
+      if (!message) setFieldError(input, error, "");
+    });
+  });
+
+  formReservasi.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let firstInvalidField = null;
+
+    reservasiFields.forEach(({ input, error }) => {
+      const message = getReservasiFieldError(input);
+      setFieldError(input, error, message);
+      if (message && !firstInvalidField) firstInvalidField = input;
+    });
+
+    if (firstInvalidField) {
+      firstInvalidField.focus();
+      return;
+    }
+
+    const nama = resNama.value.trim();
+    const paket = resPaket.value;
+    const jumlah = Number(resJumlah.value);
+    const tanggal = resBerangkat.value;
+    const catatan = resCatatan.value.trim();
+    const detail = dataPaket[paket];
+    const total = detail.harga * jumlah;
+
+    reservasiStatus.textContent =
+      "Terima kasih, " + nama + "! Simulasi reservasi untuk paket " + paket +
+      " (" + jumlah + " peserta, berangkat " + formatTanggal(tanggal) +
+      ", estimasi " + formatRupiah(total) + ") berhasil dicatat." +
+      (catatan ? " Catatan: " + catatan + "." : "");
+    reservasiStatus.classList.remove("d-none");
+
+    formReservasi.reset();
+    resBerangkat.min = getTanggalHariIni();
+    updateReservasiSummary();
+  });
+}
+
+

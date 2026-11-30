@@ -8,8 +8,11 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
     <link href="asset/css/style.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="raleway-jelajahnusa">
     <nav class="navbar navbar-expand-lg" aria-label="Navigasi utama">
         <div class="container-fluid">
             <a class="navbar-brand" href="#home">JELAJAH<span class="brand-accent">NUSA</span></a>
@@ -23,6 +26,8 @@
                     <a class="nav-link" href="#about">Tentang</a>
                     <a class="nav-link" href="#Destinations">Destinasi</a>
                     <a class="nav-link" href="#packages">Paket</a>
+                    <a class="nav-link" href="#galeri">Galeri</a>
+                    <a class="nav-link" href="#reservasi">Reservasi</a>
                     <a class="nav-link" href="#kontak">Kontak</a>
                 </div>
             </div>
@@ -30,14 +35,15 @@
     </nav>
     <header class="hero" id="home">
         <section class="hero-isi" aria-labelledby="heroTitle">
+            <p class="hero-location fade"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Pura Ulun Danu Beratan · Bali, Indonesia</p>
             <p class="eyebrow-hero fade">Jelajahi Indonesia</p>
             <h1 id="heroTitle" class="hero-header fade">Jelajahi Keindahan Indonesia Bersama JelajahNusa</h1>
             <p id="hero-text" class="hero-text fade">
                 Temukan pengalaman perjalanan yang berkesan, mulai dari pantai tropis, pegunungan, hingga kekayaan budaya Nusantara.
             </p>
             <div class="hero-butt-all">
-                <button class="hero-button1" type="button">Jelajahi Destinas</button>
-                <button class="hero-button2" type="button">Lihat Paket Wisata</button>
+                <a class="hero-button1" href="#Destinations">Jelajahi Destinasi</a>
+                <a class="hero-button2" href="#packages" >Lihat Paket Wisata</a>
             </div>
             
         </section>
@@ -46,7 +52,7 @@
     <defs>
       <linearGradient id="twoColorFade" x1="0%" y1="50%" x2="100%" y2="0%">
         <stop offset="50%" stop-color="#eaf3f8" />
-        <stop offset="100%" stop-color="#4DB3F5"/>
+        <stop offset="100%" stop-color="#f4a45d"/>
       </linearGradient>
     </defs>
 
@@ -167,52 +173,60 @@
         <div class="row g-3">
           <div class="col-12 col-md-6 col-lg-3">
             <article class="package-card"
-            data-detail="Nikmati pantai, budaya lokal, dan suasana matahari terbit selama 3 hari 2 malam di Bali.">
-            <img class="package-img" src="asset/images/pexels-apyfz-30770673.jpg">
+            data-destination="Bali, Indonesia"
+            data-detail="Hari 1: penjemputan dan check-in hotel. Hari 2: tur Pura Ulun Danu Beratan dan Ubud. Hari 3: sarapan, check-out, dan pengantaran.&#10;Termasuk: hotel 2 malam, sarapan 2 kali, transportasi lokal ber-AC, pemandu lokal, dan tiket masuk lokasi dalam itinerary.&#10;Tidak termasuk: tiket pesawat, makan siang/malam, dan pengeluaran pribadi.">
+            <img class="package-img" src="asset/images/pexels-apyfz-30770673.jpg" alt="Pantai tebing di Bali">
             <div class="package-card-content">
+              <span class="package-popular-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>Most Popular</span>
               <p class="package-durasi">3 Hari 2 Malam</p>
               <h3 class="package-title">Bali Escape</h3>
               <p class="package-description">Pantai, budaya, dan matahari terbit</p>
-              <p class="package-harga">Rp2.450.000</p>
+              <p class="package-harga">Rp2.450.000 / orang</p>
               <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
             </div>
             </article>
           </div>
           <div class="col-12 col-md-6 col-lg-3">
             <article class="package-card"
-            data-detail="Nikmati pengalaman melihat matahari terbit dan lautan pasir Bromo dalam perjalanan 2 hari 1 malam.">
-            <img class="package-img" src="asset/images/ernests-vaga-4tMHO3NbUEc-unsplash.jpg">
+            data-destination="Papua Barat Daya, Indonesia"
+            data-detail="Hari 1: perjalanan laut menuju penginapan dan orientasi. Hari 2: tur gugus pulau dan snorkeling. Hari 3: kunjungan pulau sekitar sesuai kondisi laut. Hari 4: kembali ke pelabuhan.&#10;Termasuk: penginapan 3 malam, transportasi laut sesuai itinerary, pemandu lokal, alat snorkeling, dan makan selama tur.&#10;Tidak termasuk: tiket pesawat, tiket masuk/konservasi, dan pengeluaran pribadi.">
+            <img class="package-img" src="asset/images/pexels-gsn-travel-28386069.jpg" alt="Gugusan pulau Piaynemo Raja Ampat">
             <div class="package-card-content">
-              <p class="package-durasi">2 Hari 1 Malam</p>
-              <h3 class="package-title">Bromo Sunrise Trip</h3>
-              <p class="package-description">	Menikmati matahari terbit dan lautan pasir</p>
-              <p class="package-harga">Rp1.350.000</p>
-              <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
-            </div>
-            </article>
-          </div>
-          <div class="col-12 col-md-6 col-lg-3">
-            <article class="package-card"
-            data-detail="Jelajahi pulau-pulau Raja Ampat dan nikmati aktivitas snorkeling selama 4 hari 3 malam.">
-            <img class="package-img" src="asset/images/pexels-gsn-travel-28386069.jpg">
-            <div class="package-card-content">
+              <span class="package-popular-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>Most Popular</span>
               <p class="package-durasi">4 Hari 3 Malam</p>
               <h3 class="package-title">Raja Ampat Discovery</h3>
               <p class="package-description">Menjelajahi pulau-pulau dan snorkeling</p>
-              <p class="package-harga">Rp5.750.000</p>
+              <p class="package-harga">Rp5.750.000 / orang</p>
               <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
             </div>
             </article>
           </div>
           <div class="col-12 col-md-6 col-lg-3">
             <article class="package-card"
-            data-detail="Jelajahi Pulau Komodo dan nikmati pengalaman berlayar di sekitar Labuan Bajo selama 3 hari 2 malam.">
-            <img class="package-img" src="asset/images/pexels-ronnybuol-16609699.jpg">
+            data-destination="Jawa Timur, Indonesia"
+            data-detail="Hari 1: perjalanan menuju Bromo dan check-in penginapan. Hari 2: jeep 4x4 menuju sunrise point, Lautan Pasir, dan kawah, lalu kembali.&#10;Termasuk: penginapan 1 malam, jeep 4x4, transportasi lokal, pemandu, tiket masuk kawasan, dan sarapan.&#10;Tidak termasuk: perjalanan menuju kota keberangkatan, sewa kuda, makan selain yang disebut, dan pengeluaran pribadi.">
+            <img class="package-img" src="asset/images/ernests-vaga-4tMHO3NbUEc-unsplash.jpg" alt="Matahari terbit di Gunung Bromo">
             <div class="package-card-content">
+              <span class="package-popular-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>Most Popular</span>
+              <p class="package-durasi">2 Hari 1 Malam</p>
+              <h3 class="package-title">Bromo Sunrise Trip</h3>
+              <p class="package-description">Menikmati matahari terbit dan lautan pasir</p>
+              <p class="package-harga">Rp1.350.000 / orang</p>
+              <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
+            </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="package-card"
+            data-destination="Nusa Tenggara Timur, Indonesia"
+            data-detail="Hari 1: check-in dan persiapan perjalanan. Hari 2: tur kapal ke Pulau Komodo, Pulau Padar, dan Pink Beach. Hari 3: sarapan, check-out, dan pengantaran.&#10;Termasuk: hotel 2 malam, tur kapal, pemandu lokal, alat snorkeling, dan makan siang saat tur.&#10;Tidak termasuk: tiket pesawat, tiket masuk taman nasional, makan selain yang disebut, dan pengeluaran pribadi.">
+            <img class="package-img" src="asset/images/pexels-ronnybuol-16609699.jpg" alt="Teluk dan perbukitan Labuan Bajo">
+            <div class="package-card-content">
+              <span class="package-popular-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>Most Popular</span>
               <p class="package-durasi">3 Hari 2 Malam</p>
               <h3 class="package-title">Labuan Bajo Explorer</h3>
               <p class="package-description">	Menjelajahi Pulau Komodo dan berlayar</p>
-              <p class="package-harga">Rp3.950.000</p>
+              <p class="package-harga">Rp3.950.000 / orang</p>
               <button class="package-button"
                 type="button"
                 data-bs-toggle="modal"
@@ -223,31 +237,359 @@
             </article>
           </div>
         </div>
+        <div class="collapse show packages-extra is-open" id="morePackages">
+          <div class="row g-3">
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="package-card"
+              data-destination="Bali, Indonesia"
+              data-detail="Hari 1: penjemputan, wisata Pura Ulun Danu Beratan, dan check-in hotel. Hari 2: sarapan, kunjungan kawasan Ubud, dan pengantaran.&#10;Termasuk: hotel 1 malam, sarapan 1 kali, transportasi lokal ber-AC, pemandu lokal, dan tiket masuk wisata.&#10;Tidak termasuk: tiket pesawat, makan siang/malam, dan pengeluaran pribadi.">
+              <img class="package-img" src="asset/images/bali.jpg" alt="Pura Ulun Danu Beratan Bali" loading="lazy">
+              <div class="package-card-content">
+                <p class="package-durasi">2 Hari 1 Malam</p>
+                <h3 class="package-title">Bali Highland &amp; Temple</h3>
+                <p class="package-description">Menjelajahi pura ikonik dan alam sejuk pegunungan</p>
+                <p class="package-harga">Rp1.850.000 / orang</p>
+                <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
+              </div>
+              </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="package-card"
+              data-destination="Jawa Timur, Indonesia"
+              data-detail="Hari 1: perjalanan menuju Bromo dan check-in penginapan. Hari 2: sunrise Bromo dengan jeep 4x4 lalu perjalanan ke Banyuwangi. Hari 3: pendakian Kawah Ijen dan pengantaran pulang.&#10;Termasuk: penginapan 2 malam, jeep 4x4, transportasi lokal, pemandu, sarapan, dan tiket masuk kawasan.&#10;Tidak termasuk: perjalanan menuju titik temu, makan siang/malam, dan pengeluaran pribadi.">
+              <img class="package-img" src="asset/images/bromo.jpg" alt="Pemandangan kawah Gunung Bromo" loading="lazy">
+              <div class="package-card-content">
+                <p class="package-durasi">3 Hari 2 Malam</p>
+                <h3 class="package-title">Bromo &amp; Kawah Ijen</h3>
+                <p class="package-description">Petualangan kawah belerang dan panorama gunung</p>
+                <p class="package-harga">Rp2.250.000 / orang</p>
+                <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
+              </div>
+              </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="package-card"
+              data-destination="Papua Barat Daya, Indonesia"
+              data-detail="Hari 1: penjemputan pelabuhan dan check-in penginapan. Hari 2: pelayaran ke gugusan pulau Wayag. Hari 3: snorkeling di laguna dan terumbu karang. Hari 4: wisata pulau sekitar dan desa wisata. Hari 5: sarapan dan kembali ke pelabuhan.&#10;Termasuk: penginapan 4 malam, kapal tur, pemandu lokal, alat snorkeling, dan makan selama tur.&#10;Tidak termasuk: tiket pesawat, kartu izin masuk konservasi, dan pengeluaran pribadi.">
+              <img class="package-img" src="asset/images/raja-ampat.jpg" alt="Gugusan pulau karst Raja Ampat" loading="lazy">
+              <div class="package-card-content">
+                <p class="package-durasi">5 Hari 4 Malam</p>
+                <h3 class="package-title">Raja Ampat Wayag Trip</h3>
+                <p class="package-description">Menyusuri gugusan karst Wayag dan laguna biru</p>
+                <p class="package-harga">Rp6.900.000 / orang</p>
+                <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
+              </div>
+              </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="package-card"
+              data-destination="Nusa Tenggara Timur, Indonesia"
+              data-detail="Hari 1: penjemputan dan naik kapal phinisi. Hari 2: trekking Pulau Padar dan snorkeling di Pink Beach. Hari 3: kunjungan Pulau Komodo dan Manta Point. Hari 4: sarapan di kapal, kembali ke pelabuhan, dan pengantaran.&#10;Termasuk: kabin kapal 3 malam, makan selama berlayar, pemandu lokal, dan alat snorkeling.&#10;Tidak termasuk: tiket pesawat, tiket masuk taman nasional, dan pengeluaran pribadi.">
+              <img class="package-img" src="asset/images/labuan-bajo.jpg" alt="Panorama Pulau Padar Labuan Bajo" loading="lazy">
+              <div class="package-card-content">
+                <p class="package-durasi">4 Hari 3 Malam</p>
+                <h3 class="package-title">Padar &amp; Flores Sailing</h3>
+                <p class="package-description">Berlayar menyusuri Pulau Padar dan perairan Flores</p>
+                <p class="package-harga">Rp4.650.000 / orang</p>
+                <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
+              </div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <button id="togglePackagesButton"
+            class="package-button px-4"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#morePackages"
+            aria-expanded="true"
+            aria-controls="morePackages">
+            Tampilkan Lebih Sedikit
+          </button>
+        </div>
       </div>
     </section>
 
-    <div class="modal fade package-modal" data-bs-backdrop="false" id="packageModal" tabindex="-1" aria-labelledby="packageModalTitle" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
+    <section class="gallery-section" id="galeri" aria-labelledby="galeriTitle">
+      <div class="container">
+        <div class="text-center mb-4">
+          <p class="packages-label">Galeri Nusantara</p>
+          <h2 class="section-title" id="galeriTitle">Galeri JelajahNusa</h2>
+          <p class="section-subtitle mb-0">Potret singkat keindahan pantai, pegunungan, dan budaya Indonesia dari destinasi pilihan kami.</p>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-item gallery-item--wide"
+            type="button"
+            aria-label="Perbesar foto Pura Ulun Danu Beratan"
+            data-bs-toggle="modal"
+            data-bs-target="#galleryModal"
+            data-img="asset/images/bali.jpg"
+            data-title="Pura Ulun Danu Beratan"
+            data-location="Bedugul, Bali"
+            data-caption="Suasana pagi yang tenang di tepi Danau Beratan dengan siluet pegunungan dan pura ikonik Bali.">
+            <img src="asset/images/bali.jpg" alt="Pura Ulun Danu Beratan di Bali" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            <span class="gallery-caption">
+              <span class="gallery-tag">Budaya &amp; Danau · Bali</span>
+              <strong>Pura Ulun Danu Beratan</strong>
+            </span>
+          </button>
+          <button class="gallery-item"
+            type="button"
+            aria-label="Perbesar foto Kawah Bromo"
+            data-bs-toggle="modal"
+            data-bs-target="#galleryModal"
+            data-img="asset/images/bromo.jpg"
+            data-title="Kawah Bromo"
+            data-location="Probolinggo, Jawa Timur"
+            data-caption="Hamparan awan pagi yang menyelimuti kaldera Bromo dan Gunung Batok di Taman Nasional Bromo Tengger Semeru.">
+            <img src="asset/images/bromo.jpg" alt="Gunung Bromo diselimuti awan" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            <span class="gallery-caption">
+              <span class="gallery-tag">Pegunungan · Jawa Timur</span>
+              <strong>Kawah Bromo</strong>
+            </span>
+          </button>
+          <button class="gallery-item"
+            type="button"
+            aria-label="Perbesar foto Pantai Tebing Uluwatu"
+            data-bs-toggle="modal"
+            data-bs-target="#galleryModal"
+            data-img="asset/images/pexels-apyfz-30770673.jpg"
+            data-title="Pantai Tebing Uluwatu"
+            data-location="Bali Selatan, Bali"
+            data-caption="Suasana sore hari di antara batu karang dan air laut surut di kaki tebing Bali Selatan.">
+            <img src="asset/images/pexels-apyfz-30770673.jpg" alt="Pantai karang di bawah tebing Bali" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            <span class="gallery-caption">
+              <span class="gallery-tag">Pantai · Bali</span>
+              <strong>Pantai Tebing Uluwatu</strong>
+            </span>
+          </button>
+          <button class="gallery-item"
+            type="button"
+            aria-label="Perbesar foto Cahaya Pagi Bromo"
+            data-bs-toggle="modal"
+            data-bs-target="#galleryModal"
+            data-img="asset/images/ernests-vaga-4tMHO3NbUEc-unsplash.jpg"
+            data-title="Cahaya Pagi Bromo"
+            data-location="Tengger, Jawa Timur"
+            data-caption="Sinar matahari pagi menyinari lereng Gunung Batok dan lautan pasir di kawasan Bromo.">
+            <img src="asset/images/ernests-vaga-4tMHO3NbUEc-unsplash.jpg" alt="Sunrise di Gunung Bromo dan Batok" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            <span class="gallery-caption">
+              <span class="gallery-tag">Sunrise · Jawa Timur</span>
+              <strong>Cahaya Pagi Bromo</strong>
+            </span>
+          </button>
+          <button class="gallery-item gallery-item--wide"
+            type="button"
+            aria-label="Perbesar foto Panorama Pulau Padar"
+            data-bs-toggle="modal"
+            data-bs-target="#galleryModal"
+            data-img="asset/images/labuan-bajo.jpg"
+            data-title="Panorama Pulau Padar"
+            data-location="Labuan Bajo, NTT"
+            data-caption="Pemandangan tiga teluk berpasir putih dari puncak bukit Pulau Padar di kawasan Taman Nasional Komodo.">
+            <img src="asset/images/labuan-bajo.jpg" alt="Pemandangan Pulau Padar Labuan Bajo" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            <span class="gallery-caption">
+              <span class="gallery-tag">Pelayaran · Labuan Bajo</span>
+              <strong>Panorama Pulau Padar</strong>
+            </span>
+          </button>
+          <button class="gallery-item"
+            type="button"
+            aria-label="Perbesar foto Laguna Raja Ampat"
+            data-bs-toggle="modal"
+            data-bs-target="#galleryModal"
+            data-img="asset/images/raja-ampat.jpg"
+            data-title="Laguna Raja Ampat"
+            data-location="Papua Barat Daya"
+            data-caption="Perairan jernih berwarna pirus di antara pulau-pulau karst hijau Raja Ampat.">
+            <img src="asset/images/raja-ampat.jpg" alt="Perairan biru Raja Ampat" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+            <span class="gallery-caption">
+              <span class="gallery-tag">Bahari · Raja Ampat</span>
+              <strong>Laguna Raja Ampat</strong>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservasi-section" id="reservasi" aria-labelledby="reservasiTitle">
+      <div class="container">
+        <div class="reservasi-card">
+          <div class="row g-0">
+            <div class="col-lg-4 reservasi-info">
+              <div>
+                <p class="packages-label mb-1">Reservasi Wisata</p>
+                <h2 class="section-title" id="reservasiTitle">Rencanakan Perjalananmu</h2>
+                <p class="section-subtitle mb-0">Isi data berikut untuk menghitung perkiraan biaya dan mencatat rencana perjalananmu.</p>
+              </div>
+              <p class="reservasi-note mb-0">
+                <i class="fa-solid fa-circle-info me-1" aria-hidden="true"></i>
+                Pilih paket dan jumlah peserta untuk melihat estimasi biaya otomatis.
+              </p>
+            </div>
+            <div class="col-lg-8 reservasi-form-wrap">
+              <form id="formReservasi" class="booking-form" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="resNama" class="form-label">Nama lengkap</label>
+                    <input type="text" id="resNama" class="form-control" placeholder="Contoh: Budi Setiawan" aria-describedby="resNamaError" required>
+                    <div id="resNamaError" class="invalid-feedback" aria-live="polite"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="resEmail" class="form-label">Email</label>
+                    <input type="email" id="resEmail" class="form-control" placeholder="Contoh: budi@email.com" aria-describedby="resEmailError" required>
+                    <div id="resEmailError" class="invalid-feedback" aria-live="polite"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="resTelepon" class="form-label">Nomor telepon</label>
+                    <input type="tel" id="resTelepon" class="form-control" placeholder="Contoh: 081234567890" aria-describedby="resTeleponError" required>
+                    <div id="resTeleponError" class="invalid-feedback" aria-live="polite"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="resPaket" class="form-label">Paket wisata</label>
+                    <select id="resPaket" class="form-select" aria-describedby="resPaketError" required>
+                      <option value="">-- Pilih paket wisata --</option>
+                      <option value="Bali Escape">Bali Escape - 3 Hari 2 Malam - Rp 2.450.000/orang</option>
+                      <option value="Bromo Sunrise Trip">Bromo Sunrise Trip - 2 Hari 1 Malam - Rp 1.350.000/orang</option>
+                      <option value="Raja Ampat Discovery">Raja Ampat Discovery - 4 Hari 3 Malam - Rp 5.750.000/orang</option>
+                      <option value="Labuan Bajo Explorer">Labuan Bajo Explorer - 3 Hari 2 Malam - Rp 3.950.000/orang</option>
+                      <option value="Bali Highland &amp; Temple">Bali Highland &amp; Temple - 2 Hari 1 Malam - Rp 1.850.000/orang</option>
+                      <option value="Bromo &amp; Kawah Ijen">Bromo &amp; Kawah Ijen - 3 Hari 2 Malam - Rp 2.250.000/orang</option>
+                      <option value="Raja Ampat Wayag Trip">Raja Ampat Wayag Trip - 5 Hari 4 Malam - Rp 6.900.000/orang</option>
+                      <option value="Padar &amp; Flores Sailing">Padar &amp; Flores Sailing - 4 Hari 3 Malam - Rp 4.650.000/orang</option>
+                    </select>
+                    <div id="resPaketError" class="invalid-feedback" aria-live="polite"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="resJumlah" class="form-label">Jumlah peserta</label>
+                    <input type="number" id="resJumlah" class="form-control" placeholder="Contoh: 2" min="1" max="20" aria-describedby="resJumlahError" required>
+                    <div id="resJumlahError" class="invalid-feedback" aria-live="polite"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="resBerangkat" class="form-label">Tanggal keberangkatan</label>
+                    <input type="date" id="resBerangkat" class="form-control" aria-describedby="resBerangkatError" required>
+                    <div id="resBerangkatError" class="invalid-feedback" aria-live="polite"></div>
+                  </div>
+                  <div class="col-12">
+                    <label for="resCatatan" class="form-label">Permintaan khusus (opsional)</label>
+                    <textarea id="resCatatan" class="form-control" rows="2" placeholder="Contoh: Penjemputan di bandara atau permintaan kamar tertentu."></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="reservasi-footer">
+                      <div class="reservasi-summary" aria-live="polite">
+                        <div>
+                          <span class="reservasi-summary-label">Paket dipilih</span>
+                          <strong id="resSummaryPaket">Belum dipilih</strong>
+                        </div>
+                        <div class="reservasi-summary-price">
+                          <span class="reservasi-summary-label">Estimasi total</span>
+                          <strong id="resSummaryTotal">Rp 0</strong>
+                        </div>
+                      </div>
+                      <button class="package-button px-4" type="submit">Konfirmasi Reservasi</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+              <div id="reservasiStatus" class="reservasi-status d-none mt-3" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal fade gallery-modal" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title fs-5" id="packageModalTitle">Detail Paket</h2>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          <div class="modal-body p-0">
+            <div class="gallery-modal-media">
+              <img id="galleryModalImage" class="gallery-modal-img" src="" alt="">
+              <button type="button" class="gallery-modal-close" data-bs-dismiss="modal" aria-label="Tutup">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="gallery-modal-info">
+              <div class="gallery-modal-top">
+                <div>
+                  <p class="gallery-modal-location mb-2">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span id="galleryModalLocation">Indonesia</span>
+                  </p>
+                  <h2 class="modal-title gallery-modal-title" id="galleryModalTitle">Galeri Destinasi</h2>
+                </div>
+              </div>
+              <p id="galleryModalCaption" class="gallery-modal-caption mb-0"></p>
+            </div>
           </div>
-          <div class="modal-body">
-            <p id="packageModalDuration" class="package-durasi"></p>
-            <p id="packageModalDescription"></p>
-            <h3 class="fs-6">Tentang perjalanan</h3>
-            <p id="packageModalDetail"></p>
-            <p class="mb-0"><strong>Harga:</strong> <span id="packageModalPrice"></span></p>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-           <button id="openBookingButton" type="button" class="btn btn-primary">Booking Sekarang</button>
+          <div class="modal-footer gallery-modal-footer">
+            <button type="button" class="gallery-modal-dismiss" data-bs-dismiss="modal">Tutup</button>
           </div>
         </div>
       </div>
     </div>
-    <div class="modal fade booking-modal" data-bs-backdrop="false" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+
+    <div class="modal package-modal" id="packageModal" tabindex="-1" aria-labelledby="packageModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-body p-0">
+            <div class="row g-0">
+              <div class="col-lg-5 package-modal-media">
+                <img id="packageModalImage" class="package-modal-img" src="" alt="">
+                <span id="packageModalDuration" class="package-durasi package-modal-badge"></span>
+              </div>
+              <div class="col-lg-7">
+                <div class="package-modal-info">
+                  <div class="package-modal-top">
+                    <div>
+                      <p class="package-modal-location mb-1">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        <span id="packageModalDestination">Indonesia</span>
+                      </p>
+                      <h2 class="modal-title fs-4" id="packageModalTitle">Detail Paket</h2>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                  </div>
+                  <p id="packageModalDescription" class="package-modal-desc"></p>
+                  <div class="package-modal-box">
+                    <h3 class="package-modal-heading"><i class="fa-solid fa-route me-2" aria-hidden="true"></i>Rencana Perjalanan</h3>
+                    <p id="packageModalItinerary" class="mb-0"></p>
+                  </div>
+                  <div class="package-modal-facilities">
+                    <div class="package-modal-facility">
+                      <h3 class="package-modal-heading"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>Sudah Termasuk</h3>
+                      <p id="packageModalIncluded" class="mb-0"></p>
+                    </div>
+                    <div class="package-modal-facility">
+                      <h3 class="package-modal-heading"><i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>Belum Termasuk</h3>
+                      <p id="packageModalExcluded" class="mb-0"></p>
+                    </div>
+                  </div>
+                  <div class="package-modal-actions">
+                    <div>
+                      <span class="package-modal-price-label">Harga per orang</span>
+                      <p id="packageModalPrice" class="package-modal-price mb-0"></p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                      <button type="button" class="btn btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Tutup</button>
+                      <button id="openBookingButton" type="button" class="package-button px-4">Booking Sekarang</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal booking-modal"  id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
@@ -256,35 +598,41 @@
       </div>
       <div class="modal-body">
         <div class="bg-clr">
-        <h2 class="judul-bagian">Data pemesan</h2>
           <p class="sub">Lengkapi data berikut untuk memesan paket wisata.</p>
           </div>
           <form id="formBooking" class="booking-form" novalidate>
             <div class="mb-3">
               <label for="nama" class="form-label">Nama pemesan</label>
-              <input type="text" id="nama" class="form-control" placeholder="Contoh: Budi Santoso" required>
+              <input type="text" id="nama" class="form-control" placeholder="Contoh: Budi Setiawan" aria-describedby="namaError" required>
+              <div id="namaError" class="invalid-feedback" aria-live="polite"></div>
             </div>
             <div class="mb-3">
               <label for="paket" class="form-label">Pilihan paket</label>
-              <select id="paket" class="form-select">
+              <select id="paket" class="form-select" aria-describedby="paketError" required>
                 <option value="">-- Pilih paket --</option>
-                <option value="Bali Escape">Bali Escape - 3 Hari 2 Malam - Rp 2.450.000</option>
-                <option value="Bromo Sunrise Trip">Bromo Sunrise Trip - 2 Hari 1 Malam - Rp 1.350.000</option>
-                <option value="Raja Ampat Discovery">Raja Ampat Discovery - 4 Hari 3 Malam - Rp 5.750.000</option>
-                <option value="Labuan Bajo Explorer">Labuan Bajo Explorer - 3 Hari 2 Malam - Rp 3.950.000</option>
+                <option value="Bali Escape">Bali Escape - 3 Hari 2 Malam - Rp 2.450.000/orang</option>
+                <option value="Bromo Sunrise Trip">Bromo Sunrise Trip - 2 Hari 1 Malam - Rp 1.350.000/orang</option>
+                <option value="Raja Ampat Discovery">Raja Ampat Discovery - 4 Hari 3 Malam - Rp 5.750.000/orang</option>
+                <option value="Labuan Bajo Explorer">Labuan Bajo Explorer - 3 Hari 2 Malam - Rp 3.950.000/orang</option>
+                <option value="Bali Highland &amp; Temple">Bali Highland &amp; Temple - 2 Hari 1 Malam - Rp 1.850.000/orang</option>
+                <option value="Bromo &amp; Kawah Ijen">Bromo &amp; Kawah Ijen - 3 Hari 2 Malam - Rp 2.250.000/orang</option>
+                <option value="Raja Ampat Wayag Trip">Raja Ampat Wayag Trip - 5 Hari 4 Malam - Rp 6.900.000/orang</option>
+                <option value="Padar &amp; Flores Sailing">Padar &amp; Flores Sailing - 4 Hari 3 Malam - Rp 4.650.000/orang</option>
               </select>
+              <div id="paketError" class="invalid-feedback" aria-live="polite"></div>
             </div>
             <div class="row mb-3">
               <div class="col-6 form-field">
                 <label for="jumlah" class="form-label">Jumlah orang</label>
-                <input type="number" id="jumlah" class="form-control" placeholder="Contoh: 3" min="1" max="20" required>
+                <input type="number" id="jumlah" class="form-control" placeholder="Contoh: 3" min="1" max="20" aria-describedby="jumlahError" required>
+                <div id="jumlahError" class="invalid-feedback" aria-live="polite"></div>
               </div>
               <div class="col-6 form-field">
                 <label for="berangkat" class="form-label">Tanggal berangkat</label>
-                <input type="date" id="berangkat" class="form-control" required>
+                <input type="date" id="berangkat" class="form-control" aria-describedby="berangkatError" required>
+                <div id="berangkatError" class="invalid-feedback" aria-live="polite"></div>
               </div>
             </div>
-            <div id="pesanError" class="alert alert-danger booking-error d-none" role="alert" aria-live="assertive"></div>
           </form>
       </div>
       <div class="modal-footer">
@@ -318,7 +666,7 @@
             <tbody>
               <tr>
                 <td>Durasi</td>
-                <td class="text-end" id="outDurasi"></td>
+                <td class="text-end" id="outDurasi" ></td>
               </tr>
               <tr>
                 <td>Jumlah peserta</td>
@@ -342,6 +690,8 @@
     </div>
   </div>
 </div>
+
+
     <section class="kontak" id="kontak" aria-labelledby="kontakTitle">
         <div class="container">
             <div class="row g-4 g-lg-5 align-items-center">
@@ -382,25 +732,29 @@
                 </div>
                 <div class="col-lg-7">
                     <div class="kontak-card">
-                        <h3 class="kontak-form-title">Formulir Kontak</h3>
+                        <h3 class="kontak-form-title">Formulir Feedback</h3>
                         <p class="kontak-form-description">Lengkapi formulir ini agar kami memahami kebutuhan perjalanan Anda.</p>
-                        <form class="kontak-form" action="#" method="post">
+                        <form class="kontak-form" action="#" method="post" novalidate>
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label" for="kontakNama">Nama lengkap</label>
-                                    <input class="form-control" type="text" id="kontakNama" name="kontakNama" autocomplete="name" required>
+                                    <input class="form-control" type="text" id="kontakNama" name="kontakNama" autocomplete="name" aria-describedby="kontakNamaError" placeholder="Contoh: Fakhri Ismail" required>
+                                    <div id="kontakNamaError" class="invalid-feedback" aria-live="polite"></div>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label" for="kontakEmail">Alamat email</label>
-                                    <input class="form-control" type="email" id="kontakEmail" name="kontakEmail" autocomplete="email" required>
+                                    <input class="form-control" type="email" id="kontakEmail" name="kontakEmail" autocomplete="email" aria-describedby="kontakEmailError" placeholder="Contoh: 8612836@gmail.com" required>
+                                    <div id="kontakEmailError" class="invalid-feedback" aria-live="polite"></div>
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label" for="kontakSubjek">Subjek</label>
-                                    <input class="form-control" type="text" id="kontakSubjek" name="kontakSubjek" required>
+                                    <input class="form-control" type="text" id="kontakSubjek" name="kontakSubjek" aria-describedby="kontakSubjekError" placeholder="Contoh: dimas" required>
+                                    <div id="kontakSubjekError" class="invalid-feedback" aria-live="polite"></div>
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label" for="kontakPesan">Pesan</label>
-                                    <textarea class="form-control" id="kontakPesan" name="kontakPesan" rows="5" required></textarea>
+                                    <textarea class="form-control" id="kontakPesan" name="kontakPesan" rows="5" aria-describedby="kontakPesanError" placeholder="Contoh: Lorem ipsum, dolor sit amet consectetur adipisicing elit. Corporis quo dolor dolorem tempore fugit esse natus quibusdam nostrum animi cumque impedit, asperiores porro perferendis, debitis libero eius suscipit adipisci quas facere explicabo, nemo eaque alias." required></textarea>
+                                    <div id="kontakPesanError" class="invalid-feedback" aria-live="polite"></div>
                                 </div>
                                 <div class="col-12">
                                     <button class="btn btn-primary kontak-submit" type="submit">
