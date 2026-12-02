@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body class="raleway-jelajahnusa">
     <nav class="navbar navbar-expand-lg" aria-label="Navigasi utama">
@@ -26,7 +27,6 @@
                     <a class="nav-link" href="#about">Tentang</a>
                     <a class="nav-link" href="#Destinations">Destinasi</a>
                     <a class="nav-link" href="#packages">Paket</a>
-                    <a class="nav-link" href="#galeri">Galeri</a>
                     <a class="nav-link" href="#reservasi">Reservasi</a>
                     <a class="nav-link" href="#kontak">Kontak</a>
                 </div>
@@ -41,7 +41,7 @@
             <p id="hero-text" class="hero-text fade">
                 Temukan pengalaman perjalanan yang berkesan, mulai dari pantai tropis, pegunungan, hingga kekayaan budaya Nusantara.
             </p>
-            <div class="hero-butt-all">
+            <div class="hero-butt-all fade">
                 <a class="hero-button1" href="#Destinations">Jelajahi Destinasi</a>
                 <a class="hero-button2" href="#packages" >Lihat Paket Wisata</a>
             </div>
@@ -68,7 +68,7 @@
     </header>
 
 
-      <section class="about-body" id="about" aria-labelledby="aboutTitle">
+      <section class="about-body" id="about" aria-labelledby="aboutTitle" data-aos="fade-up">
           <div class="about-block">
               <div class="about-image-wrap">
             <svg class="blob" viewBox="0 0 480 355">
@@ -111,7 +111,7 @@
               </div>
             </div>
         </section>
-    <section class="Destinations" id="Destinations">
+    <section class="Destinations" id="Destinations" data-aos="fade-up">
       <h5 class="des-label text-center">Discover Indonesia</h5>
       <h1 class="des-header text-center">Destinasi yang Membuatmu Ingin Kembali</h1>
       <p class="des-subtitle text-center">Dari pantai tropis hingga pegunungan yang memukau, temukan tempat terbaik untuk petualangan berikutnya.</p>
@@ -123,7 +123,7 @@
               <article class="destination-card">
                 <img class="destination-image" src="asset/images/bali.jpg" alt="Pemandangan Bali" fetchpriority="high">
                 <h3 class="destination-label">Bali</h3>
-                <p class="destination-location">Bali, Indonesia</p>
+                <p class="destination-location fw-semi">Bali, Indonesia</p>
                 <p class="destination-texts">Nikmati perpaduan pantai indah, budaya yang kaya, dan suasana tropis yang menenangkan.</p>
               </article>
             </div>
@@ -164,20 +164,21 @@
         </div>
       </main>
     </section>
-    <section class="packages" id="packages" aria-labelledby="packagesTitle">
+    <section class="packages" id="packages" aria-labelledby="packagesTitle" data-aos="fade-up">
       <div class="packages-container ">
         <p class="packages-label">Paket Wisata</p>
         <h2 class="packages-header" id="packagesTitle">Pilih Petualanganmu Berikutnya</h2>
         <p class="packages-subtitle">Jelajahi keindahan Indonesia dengan perjalanan yang sesuai untukmu.</p>
        <div class="container packages-grid">
         <div class="row g-3">
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="col-6 col-md-6 col-lg-3">
             <article class="package-card"
             data-destination="Bali, Indonesia"
             data-detail="Hari 1: penjemputan dan check-in hotel. Hari 2: tur Pura Ulun Danu Beratan dan Ubud. Hari 3: sarapan, check-out, dan pengantaran.&#10;Termasuk: hotel 2 malam, sarapan 2 kali, transportasi lokal ber-AC, pemandu lokal, dan tiket masuk lokasi dalam itinerary.&#10;Tidak termasuk: tiket pesawat, makan siang/malam, dan pengeluaran pribadi.">
             <img class="package-img" src="asset/images/pexels-apyfz-30770673.jpg" alt="Pantai tebing di Bali">
             <div class="package-card-content">
               <span class="package-popular-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>Most Popular</span>
+              <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Bali, Indonesia</p>
               <p class="package-durasi">3 Hari 2 Malam</p>
               <h3 class="package-title">Bali Escape</h3>
               <p class="package-description">Pantai, budaya, dan matahari terbit</p>
@@ -186,13 +187,14 @@
             </div>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="col-6 col-md-6 col-lg-3">
             <article class="package-card"
             data-destination="Papua Barat Daya, Indonesia"
             data-detail="Hari 1: perjalanan laut menuju penginapan dan orientasi. Hari 2: tur gugus pulau dan snorkeling. Hari 3: kunjungan pulau sekitar sesuai kondisi laut. Hari 4: kembali ke pelabuhan.&#10;Termasuk: penginapan 3 malam, transportasi laut sesuai itinerary, pemandu lokal, alat snorkeling, dan makan selama tur.&#10;Tidak termasuk: tiket pesawat, tiket masuk/konservasi, dan pengeluaran pribadi.">
             <img class="package-img" src="asset/images/pexels-gsn-travel-28386069.jpg" alt="Gugusan pulau Piaynemo Raja Ampat">
             <div class="package-card-content">
               <span class="package-popular-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>Most Popular</span>
+              <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Papua Barat Daya</p>
               <p class="package-durasi">4 Hari 3 Malam</p>
               <h3 class="package-title">Raja Ampat Discovery</h3>
               <p class="package-description">Menjelajahi pulau-pulau dan snorkeling</p>
@@ -201,13 +203,14 @@
             </div>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="col-6 col-md-6 col-lg-3">
             <article class="package-card"
             data-destination="Jawa Timur, Indonesia"
             data-detail="Hari 1: perjalanan menuju Bromo dan check-in penginapan. Hari 2: jeep 4x4 menuju sunrise point, Lautan Pasir, dan kawah, lalu kembali.&#10;Termasuk: penginapan 1 malam, jeep 4x4, transportasi lokal, pemandu, tiket masuk kawasan, dan sarapan.&#10;Tidak termasuk: perjalanan menuju kota keberangkatan, sewa kuda, makan selain yang disebut, dan pengeluaran pribadi.">
             <img class="package-img" src="asset/images/ernests-vaga-4tMHO3NbUEc-unsplash.jpg" alt="Matahari terbit di Gunung Bromo">
             <div class="package-card-content">
               <span class="package-popular-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>Most Popular</span>
+              <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Jawa Timur</p>
               <p class="package-durasi">2 Hari 1 Malam</p>
               <h3 class="package-title">Bromo Sunrise Trip</h3>
               <p class="package-description">Menikmati matahari terbit dan lautan pasir</p>
@@ -216,13 +219,14 @@
             </div>
             </article>
           </div>
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="col-6  col-md-6 col-lg-3">
             <article class="package-card"
             data-destination="Nusa Tenggara Timur, Indonesia"
             data-detail="Hari 1: check-in dan persiapan perjalanan. Hari 2: tur kapal ke Pulau Komodo, Pulau Padar, dan Pink Beach. Hari 3: sarapan, check-out, dan pengantaran.&#10;Termasuk: hotel 2 malam, tur kapal, pemandu lokal, alat snorkeling, dan makan siang saat tur.&#10;Tidak termasuk: tiket pesawat, tiket masuk taman nasional, makan selain yang disebut, dan pengeluaran pribadi.">
             <img class="package-img" src="asset/images/pexels-ronnybuol-16609699.jpg" alt="Teluk dan perbukitan Labuan Bajo">
             <div class="package-card-content">
               <span class="package-popular-badge"><i class="fa-solid fa-fire" aria-hidden="true"></i>Most Popular</span>
+              <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Nusa Tenggara Timur</p>
               <p class="package-durasi">3 Hari 2 Malam</p>
               <h3 class="package-title">Labuan Bajo Explorer</h3>
               <p class="package-description">	Menjelajahi Pulau Komodo dan berlayar</p>
@@ -237,14 +241,15 @@
             </article>
           </div>
         </div>
-        <div class="collapse show packages-extra is-open" id="morePackages">
+        <div class="collapse packages-extra is-closed" id="morePackages">
           <div class="row g-3">
-            <div class="col-12 col-md-6 col-lg-3">
+            <div class="col-6  col-md-6 col-lg-3">
               <article class="package-card"
               data-destination="Bali, Indonesia"
               data-detail="Hari 1: penjemputan, wisata Pura Ulun Danu Beratan, dan check-in hotel. Hari 2: sarapan, kunjungan kawasan Ubud, dan pengantaran.&#10;Termasuk: hotel 1 malam, sarapan 1 kali, transportasi lokal ber-AC, pemandu lokal, dan tiket masuk wisata.&#10;Tidak termasuk: tiket pesawat, makan siang/malam, dan pengeluaran pribadi.">
               <img class="package-img" src="asset/images/bali.jpg" alt="Pura Ulun Danu Beratan Bali" loading="lazy">
               <div class="package-card-content">
+                <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Bali, Indonesia</p>
                 <p class="package-durasi">2 Hari 1 Malam</p>
                 <h3 class="package-title">Bali Highland &amp; Temple</h3>
                 <p class="package-description">Menjelajahi pura ikonik dan alam sejuk pegunungan</p>
@@ -253,12 +258,13 @@
               </div>
               </article>
             </div>
-            <div class="col-12 col-md-6 col-lg-3">
+            <div class="col-6  col-md-6 col-lg-3">
               <article class="package-card"
               data-destination="Jawa Timur, Indonesia"
               data-detail="Hari 1: perjalanan menuju Bromo dan check-in penginapan. Hari 2: sunrise Bromo dengan jeep 4x4 lalu perjalanan ke Banyuwangi. Hari 3: pendakian Kawah Ijen dan pengantaran pulang.&#10;Termasuk: penginapan 2 malam, jeep 4x4, transportasi lokal, pemandu, sarapan, dan tiket masuk kawasan.&#10;Tidak termasuk: perjalanan menuju titik temu, makan siang/malam, dan pengeluaran pribadi.">
               <img class="package-img" src="asset/images/bromo.jpg" alt="Pemandangan kawah Gunung Bromo" loading="lazy">
               <div class="package-card-content">
+                <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Jawa Timur</p>
                 <p class="package-durasi">3 Hari 2 Malam</p>
                 <h3 class="package-title">Bromo &amp; Kawah Ijen</h3>
                 <p class="package-description">Petualangan kawah belerang dan panorama gunung</p>
@@ -267,12 +273,13 @@
               </div>
               </article>
             </div>
-            <div class="col-12 col-md-6 col-lg-3">
+            <div class="col-6 col-md-6 col-lg-3">
               <article class="package-card"
               data-destination="Papua Barat Daya, Indonesia"
               data-detail="Hari 1: penjemputan pelabuhan dan check-in penginapan. Hari 2: pelayaran ke gugusan pulau Wayag. Hari 3: snorkeling di laguna dan terumbu karang. Hari 4: wisata pulau sekitar dan desa wisata. Hari 5: sarapan dan kembali ke pelabuhan.&#10;Termasuk: penginapan 4 malam, kapal tur, pemandu lokal, alat snorkeling, dan makan selama tur.&#10;Tidak termasuk: tiket pesawat, kartu izin masuk konservasi, dan pengeluaran pribadi.">
               <img class="package-img" src="asset/images/raja-ampat.jpg" alt="Gugusan pulau karst Raja Ampat" loading="lazy">
               <div class="package-card-content">
+                <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Papua Barat Daya</p>
                 <p class="package-durasi">5 Hari 4 Malam</p>
                 <h3 class="package-title">Raja Ampat Wayag Trip</h3>
                 <p class="package-description">Menyusuri gugusan karst Wayag dan laguna biru</p>
@@ -281,16 +288,77 @@
               </div>
               </article>
             </div>
-            <div class="col-12 col-md-6 col-lg-3">
+            <div class="col-6  col-md-6 col-lg-3">
               <article class="package-card"
               data-destination="Nusa Tenggara Timur, Indonesia"
               data-detail="Hari 1: penjemputan dan naik kapal phinisi. Hari 2: trekking Pulau Padar dan snorkeling di Pink Beach. Hari 3: kunjungan Pulau Komodo dan Manta Point. Hari 4: sarapan di kapal, kembali ke pelabuhan, dan pengantaran.&#10;Termasuk: kabin kapal 3 malam, makan selama berlayar, pemandu lokal, dan alat snorkeling.&#10;Tidak termasuk: tiket pesawat, tiket masuk taman nasional, dan pengeluaran pribadi.">
               <img class="package-img" src="asset/images/labuan-bajo.jpg" alt="Panorama Pulau Padar Labuan Bajo" loading="lazy">
               <div class="package-card-content">
+                <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Nusa Tenggara Timur</p>
                 <p class="package-durasi">4 Hari 3 Malam</p>
                 <h3 class="package-title">Padar &amp; Flores Sailing</h3>
                 <p class="package-description">Berlayar menyusuri Pulau Padar dan perairan Flores</p>
                 <p class="package-harga">Rp4.650.000 / orang</p>
+                <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
+              </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-6 col-lg-3">
+              <article class="package-card"
+              data-destination="Daerah Istimewa Yogyakarta, Indonesia"
+              data-detail="Hari 1: penjemputan dan wisata Malioboro, Keraton, serta Candi Ijo. Hari 2: sunrise Candi Borobudur, desa wisata, dan pertunjukan budaya. Hari 3: Candi Prambanan, sarapan, dan pengantaran.&#10;Termasuk: hotel 2 malam, sarapan 2 kali, transportasi ber-AC, pemandu, dan tiket masuk lokasi pilihan.&#10;Tidak termasuk: tiket pesawat/kereta, makan siang/malam, dan pengeluaran pribadi.">
+              <img class="package-img" src="asset/images/bali.jpg" alt="Pemandangan budaya dan candi Yogyakarta" loading="lazy">
+              <div class="package-card-content">
+                <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Yogyakarta</p>
+                <p class="package-durasi">3 Hari 2 Malam</p>
+                <h3 class="package-title">Yogyakarta Heritage</h3>
+                <p class="package-description">Menelusuri candi, keraton, seni, dan kuliner lokal</p>
+                <p class="package-harga">Rp2.150.000 / orang</p>
+                <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
+              </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-6 col-lg-3">
+              <article class="package-card"
+              data-destination="Nusa Tenggara Barat, Indonesia"
+              data-detail="Hari 1: penjemputan dan check-in hotel. Hari 2: wisata Gili Trawangan, snorkeling, serta sunset dari Bukit Malimbu. Hari 3: Desa Sade dan pantai Mandalika sebelum pengantaran.&#10;Termasuk: hotel 2 malam, sarapan 2 kali, transportasi lokal, kapal ke Gili, pemandu, dan alat snorkeling.&#10;Tidak termasuk: tiket pesawat, makan siang/malam, dan pengeluaran pribadi.">
+              <img class="package-img" src="asset/images/pexels-apyfz-30770673.jpg" alt="Pantai tropis Lombok" loading="lazy">
+              <div class="package-card-content">
+                <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Lombok &amp; Gili</p>
+                <p class="package-durasi">3 Hari 2 Malam</p>
+                <h3 class="package-title">Lombok Island Escape</h3>
+                <p class="package-description">Pantai, Gili, budaya Sasak, dan panorama senja</p>
+                <p class="package-harga">Rp2.750.000 / orang</p>
+                <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
+              </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-6 col-lg-3">
+              <article class="package-card"
+              data-destination="Jawa Tengah, Indonesia"
+              data-detail="Hari 1: perjalanan menuju Dieng, check-in, dan wisata Telaga Warna. Hari 2: sunrise Bukit Sikunir, Kawah Sikidang, Candi Arjuna, lalu kembali.&#10;Termasuk: penginapan 1 malam, transportasi lokal, pemandu, sarapan, dan tiket masuk kawasan.&#10;Tidak termasuk: perjalanan menuju kota keberangkatan, makan siang/malam, dan pengeluaran pribadi.">
+              <img class="package-img" src="asset/images/bromo.jpg" alt="Pegunungan Dieng dan kawah" loading="lazy">
+              <div class="package-card-content">
+                <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Dieng, Jawa Tengah</p>
+                <p class="package-durasi">2 Hari 1 Malam</p>
+                <h3 class="package-title">Dieng Sunrise Escape</h3>
+                <p class="package-description">Sunrise, kawah, telaga warna, dan candi di dataran tinggi</p>
+                <p class="package-harga">Rp1.650.000 / orang</p>
+                <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
+              </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-6 col-lg-3">
+              <article class="package-card"
+              data-destination="Jawa Tengah, Indonesia"
+              data-detail="Hari 1: penjemputan pelabuhan dan check-in. Hari 2: island hopping ke Pulau Tanjung Gelam, snorkeling, dan Bukit Love. Hari 3: Pantai Nirwana, jelajah desa, lalu pengantaran.&#10;Termasuk: penginapan 2 malam, kapal island hopping, pemandu, sarapan, dan alat snorkeling.&#10;Tidak termasuk: tiket pesawat/kapal menuju Jepara, makan siang/malam, dan pengeluaran pribadi.">
+              <img class="package-img" src="asset/images/raja-ampat.jpg" alt="Pulau tropis Karimunjawa" loading="lazy">
+              <div class="package-card-content">
+                <p class="package-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Karimunjawa</p>
+                <p class="package-durasi">3 Hari 2 Malam</p>
+                <h3 class="package-title">Karimunjawa Paradise</h3>
+                <p class="package-description">Island hopping, snorkeling, dan pantai pasir putih</p>
+                <p class="package-harga">Rp3.250.000 / orang</p>
                 <button class="package-button" type="button" data-bs-toggle="modal" data-bs-target="#packageModal">Detail Paket</button>
               </div>
               </article>
@@ -303,15 +371,15 @@
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#morePackages"
-            aria-expanded="true"
+            aria-expanded="false"
             aria-controls="morePackages">
-            Tampilkan Lebih Sedikit
+            Lihat Semua
           </button>
         </div>
       </div>
     </section>
 
-    <section class="gallery-section" id="galeri" aria-labelledby="galeriTitle">
+    <section class="gallery-section" id="galeri" aria-labelledby="galeriTitle" data-aos="fade-up">
       <div class="container">
         <div class="text-center mb-4">
           <p class="packages-label">Galeri Nusantara</p>
@@ -419,7 +487,7 @@
       </div>
     </section>
 
-    <section class="reservasi-section" id="reservasi" aria-labelledby="reservasiTitle">
+    <section class="reservasi-section" id="reservasi" aria-labelledby="reservasiTitle" data-aos="fade-up">
       <div class="container">
         <div class="reservasi-card">
           <div class="row g-0">
@@ -439,18 +507,13 @@
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label for="resNama" class="form-label">Nama lengkap</label>
-                    <input type="text" id="resNama" class="form-control" placeholder="Contoh: Budi Setiawan" aria-describedby="resNamaError" required>
+                    <input type="text" id="resNama" class="form-control" autocomplete="name" placeholder="Contoh: Budi Setiawan" aria-describedby="resNamaError" required>
                     <div id="resNamaError" class="invalid-feedback" aria-live="polite"></div>
                   </div>
                   <div class="col-md-6">
-                    <label for="resEmail" class="form-label">Email</label>
-                    <input type="email" id="resEmail" class="form-control" placeholder="Contoh: budi@email.com" aria-describedby="resEmailError" required>
-                    <div id="resEmailError" class="invalid-feedback" aria-live="polite"></div>
-                  </div>
-                  <div class="col-md-6">
-                    <label for="resTelepon" class="form-label">Nomor telepon</label>
-                    <input type="tel" id="resTelepon" class="form-control" placeholder="Contoh: 081234567890" aria-describedby="resTeleponError" required>
-                    <div id="resTeleponError" class="invalid-feedback" aria-live="polite"></div>
+                    <label for="resContact" class="form-label">Email/Notelp</label>
+                    <input type="text" id="resContact" class="form-control" placeholder="Contoh: budi@email.com atau 081234567890" aria-describedby="resContactError" required>
+                    <div id="resContactError" class="invalid-feedback" aria-live="polite"></div>
                   </div>
                   <div class="col-md-6">
                     <label for="resPaket" class="form-label">Paket wisata</label>
@@ -464,6 +527,10 @@
                       <option value="Bromo &amp; Kawah Ijen">Bromo &amp; Kawah Ijen - 3 Hari 2 Malam - Rp 2.250.000/orang</option>
                       <option value="Raja Ampat Wayag Trip">Raja Ampat Wayag Trip - 5 Hari 4 Malam - Rp 6.900.000/orang</option>
                       <option value="Padar &amp; Flores Sailing">Padar &amp; Flores Sailing - 4 Hari 3 Malam - Rp 4.650.000/orang</option>
+                      <option value="Yogyakarta Heritage">Yogyakarta Heritage - 3 Hari 2 Malam - Rp 2.150.000/orang</option>
+                      <option value="Lombok Island Escape">Lombok Island Escape - 3 Hari 2 Malam - Rp 2.750.000/orang</option>
+                      <option value="Dieng Sunrise Escape">Dieng Sunrise Escape - 2 Hari 1 Malam - Rp 1.650.000/orang</option>
+                      <option value="Karimunjawa Paradise">Karimunjawa Paradise - 3 Hari 2 Malam - Rp 3.250.000/orang</option>
                     </select>
                     <div id="resPaketError" class="invalid-feedback" aria-live="polite"></div>
                   </div>
@@ -607,6 +674,11 @@
               <div id="namaError" class="invalid-feedback" aria-live="polite"></div>
             </div>
             <div class="mb-3">
+              <label for="bookingContact" class="form-label">Email/Notelp</label>
+              <input type="text" id="bookingContact" class="form-control" placeholder="Contoh: budi@email.com atau 081234567890" aria-describedby="bookingContactError" required>
+              <div id="bookingContactError" class="invalid-feedback" aria-live="polite"></div>
+            </div>
+            <div class="mb-3">
               <label for="paket" class="form-label">Pilihan paket</label>
               <select id="paket" class="form-select" aria-describedby="paketError" required>
                 <option value="">-- Pilih paket --</option>
@@ -618,6 +690,10 @@
                 <option value="Bromo &amp; Kawah Ijen">Bromo &amp; Kawah Ijen - 3 Hari 2 Malam - Rp 2.250.000/orang</option>
                 <option value="Raja Ampat Wayag Trip">Raja Ampat Wayag Trip - 5 Hari 4 Malam - Rp 6.900.000/orang</option>
                 <option value="Padar &amp; Flores Sailing">Padar &amp; Flores Sailing - 4 Hari 3 Malam - Rp 4.650.000/orang</option>
+                <option value="Yogyakarta Heritage">Yogyakarta Heritage - 3 Hari 2 Malam - Rp 2.150.000/orang</option>
+                <option value="Lombok Island Escape">Lombok Island Escape - 3 Hari 2 Malam - Rp 2.750.000/orang</option>
+                <option value="Dieng Sunrise Escape">Dieng Sunrise Escape - 2 Hari 1 Malam - Rp 1.650.000/orang</option>
+                <option value="Karimunjawa Paradise">Karimunjawa Paradise - 3 Hari 2 Malam - Rp 3.250.000/orang</option>
               </select>
               <div id="paketError" class="invalid-feedback" aria-live="polite"></div>
             </div>
@@ -658,9 +734,9 @@
           </div>
           <p class="sub">Terima kasih, pesananmu sudah kami catat.</p>
           <div class="ringkasan">
-            Atas nama <strong id="outNama"></strong> sudah booking
-            paket <strong id="outPaket"></strong>,
-            berangkat tanggal <strong id="outBerangkat"></strong>
+            <p class="mb-1">Atas nama <strong id="outNama"></strong> sudah booking paket <strong id="outPaket"></strong>.</p>
+            <p class="mb-1">Email/Notelp: <strong id="outContact"></strong></p>
+            <p class="mb-0">Berangkat tanggal <strong id="outBerangkat"></strong>.</p>
           </div>
           <table class="table tabel-invoice">
             <tbody>
@@ -692,7 +768,7 @@
 </div>
 
 
-    <section class="kontak" id="kontak" aria-labelledby="kontakTitle">
+    <section class="kontak" id="kontak" aria-labelledby="kontakTitle" data-aos="fade-up">
         <div class="container">
             <div class="row g-4 g-lg-5 align-items-center">
                 <div class="col-lg-5">
@@ -742,9 +818,9 @@
                                     <div id="kontakNamaError" class="invalid-feedback" aria-live="polite"></div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label" for="kontakEmail">Alamat email</label>
-                                    <input class="form-control" type="email" id="kontakEmail" name="kontakEmail" autocomplete="email" aria-describedby="kontakEmailError" placeholder="Contoh: 8612836@gmail.com" required>
-                                    <div id="kontakEmailError" class="invalid-feedback" aria-live="polite"></div>
+                                    <label class="form-label" for="kontakContact">Email/Notelp</label>
+                                    <input class="form-control" type="text" id="kontakContact" name="kontakContact" aria-describedby="kontakContactError" placeholder="Contoh: nama@email.com atau 081234567890" required>
+                                    <div id="kontakContactError" class="invalid-feedback" aria-live="polite"></div>
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label" for="kontakSubjek">Subjek</label>
@@ -770,10 +846,28 @@
     </section>
     <footer class="site-footer" id="footer">
         <div class="container py-4 py-lg-5">
-            <div class="row gy-4 align-items-center">
-                <div class="col-lg-5 text-center">
+            <div class="row gy-4 align-items-start">
+                <div class="col-12 col-lg-5 text-center text-lg-start">
                     <a class="footer-brand" href="#home">JELAJAH<span class="brand-accent">NUSA</span></a>
                     <p class="footer-description">Temukan pengalaman perjalanan yang berkesan di seluruh Nusantara.</p>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h2 class="footer-heading">Jelajahi</h2>
+                    <nav class="footer-links" aria-label="Navigasi footer">
+                        <a href="#about">Tentang kami</a>
+                        <a href="#Destinations">Destinasi</a>
+                        <a href="#packages">Paket wisata</a>
+                        <a href="#galeri">Galeri</a>
+                        <a href="#reservasi">Reservasi</a>
+                    </nav>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <h2 class="footer-heading">Hubungi kami</h2>
+                    <div class="footer-links">
+                        <a href="tel:+622518376224"><i class="fa-solid fa-phone" aria-hidden="true"></i> (0251) 8376 224</a>
+                        <a href="mailto:hello@jelajahnusa.id"><i class="fa-solid fa-envelope" aria-hidden="true"></i> hello@jelajahnusa.id</a>
+                        <a href="https://www.instagram.com/jelajahnusa/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @jelajahnusa</a>
+                    </div>
                 </div>
             </div>
             <hr class="footer-divider">
@@ -783,8 +877,20 @@
             </div>
         </div>
     </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="asset/js/script.js"></script>
+    <script>
+        AOS.init({
+            duration: 700,
+            easing: "ease-out-cubic",
+            offset: 80,
+            once: false,
+            mirror: true,
+            disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        });
+    </script>
 </body>
 </html>

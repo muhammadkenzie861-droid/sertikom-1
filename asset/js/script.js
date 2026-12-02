@@ -3,10 +3,13 @@ function showOnLoad(element) {
         requestAnimationFrame(() => element.classList.add("show"));
     }
 }
+
 showOnLoad(document.getElementById("heroTitle"));
 showOnLoad(document.getElementById("hero-text"));
 showOnLoad(document.querySelector(".eyebrow-hero"));
 showOnLoad(document.querySelector(".hero-location"));
+showOnLoad(document.querySelector(".hero-butt-all"));
+
 
 
 const navbarContainer = document.querySelector('.navbar .container-fluid');
@@ -125,14 +128,17 @@ const morePackages = document.getElementById("morePackages");
 const togglePackagesButton = document.getElementById("togglePackagesButton");
 
 if (morePackages && togglePackagesButton) {
+  // Keep the button label and fade state in sync with Bootstrap's collapse events.
   morePackages.addEventListener("show.bs.collapse", () => {
     togglePackagesButton.textContent = "Tampilkan Lebih Sedikit";
     requestAnimationFrame(() => morePackages.classList.add("is-open"));
+    morePackages.classList.remove("is-closed");
   });
 
   morePackages.addEventListener("hide.bs.collapse", () => {
     togglePackagesButton.textContent = "Lihat Semua";
     morePackages.classList.remove("is-open");
+    requestAnimationFrame(() => morePackages.classList.add("is-closed"));
   });
 }
 
@@ -142,15 +148,18 @@ const invoiceModal = document.getElementById("hasilbooking");
 const tombolBookingPaket = document.getElementById("openBookingButton");
 
 const inputNama = document.getElementById("nama");
+const inputContact = document.getElementById("bookingContact");
 const inputPaket = document.getElementById("paket");
 const inputJumlah = document.getElementById("jumlah");
 const inputDate = document.getElementById("berangkat");
 const namaError = document.getElementById("namaError");
+const contactError = document.getElementById("bookingContactError");
 const paketError = document.getElementById("paketError");
 const jumlahError = document.getElementById("jumlahError");
 const berangkatError = document.getElementById("berangkatError");
 
 const outNama = document.getElementById("outNama");
+const outContact = document.getElementById("outContact");
 const outPaket = document.getElementById("outPaket");
 const outBerangkat = document.getElementById("outBerangkat");
 const outDurasi = document.getElementById("outDurasi");
@@ -160,6 +169,7 @@ const outTotal = document.getElementById("outTotal");
 
 const bookingFields = [
   { input: inputNama, error: namaError },
+  { input: inputContact, error: contactError },
   { input: inputPaket, error: paketError },
   { input: inputJumlah, error: jumlahError },
   { input: inputDate, error: berangkatError }
@@ -175,11 +185,26 @@ function setFieldError(input, errorElement, message) {
   }
 }
 
+function getContactMethodError(value) {
+  const contact = value.trim();
+  if (!contact) return "Email/Notelp wajib diisi.";
+
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+  const digitCount = (contact.match(/\d/g) || []).length;
+  const validPhone = /^[\d+\-\s()]{8,20}$/.test(contact) && digitCount >= 8;
+
+  return validEmail || validPhone
+    ? ""
+    : "Masukkan email atau nomor telepon yang valid.";
+}
+
 function getBookingFieldError(input) {
   if (input === inputNama) {
     if (input.value.trim() === "") return "Nama pemesan wajib diisi.";
     if (input.value.trim().length < 3) return "Nama pemesan minimal 3 karakter.";
   }
+
+  if (input === inputContact) return getContactMethodError(input.value);
 
   if (input === inputPaket && input.value === "") {
     return "Silakan pilih paket wisata.";
@@ -241,11 +266,15 @@ const dataPaket = {
   "Bali Highland & Temple": { durasi: "2 Hari 1 Malam", harga: 1850000 },
   "Bromo & Kawah Ijen": { durasi: "3 Hari 2 Malam", harga: 2250000 },
   "Raja Ampat Wayag Trip": { durasi: "5 Hari 4 Malam", harga: 6900000 },
-  "Padar & Flores Sailing": { durasi: "4 Hari 3 Malam", harga: 4650000 }
+  "Padar & Flores Sailing": { durasi: "4 Hari 3 Malam", harga: 4650000 },
+  "Yogyakarta Heritage": { durasi: "3 Hari 2 Malam", harga: 2150000 },
+  "Lombok Island Escape": { durasi: "3 Hari 2 Malam", harga: 2750000 },
+  "Dieng Sunrise Escape": { durasi: "2 Hari 1 Malam", harga: 1650000 },
+  "Karimunjawa Paradise": { durasi: "3 Hari 2 Malam", harga: 3250000 }
 };
 
 function formatRupiah(angka) {
-  return "Rp " + angka.toLocaleString("id-ID");
+  return "Rp" + angka.toLocaleString("id-ID");
 }
 
 function formatTanggal(value) {
@@ -290,6 +319,7 @@ formBooking.addEventListener("submit", function (event) {
   const total = detail.harga * jumlah;
 
   outNama.textContent = nama;
+  outContact.textContent = inputContact.value.trim();
   outPaket.textContent = paket;
   outBerangkat.textContent = formatTanggal(tanggal);
   outDurasi.textContent = detail.durasi;
@@ -307,18 +337,16 @@ formBooking.addEventListener("submit", function (event) {
 const kontakForm = document.querySelector(".kontak-form");
 const kontakFields = [
   { input: document.getElementById("kontakNama"), error: document.getElementById("kontakNamaError"), label: "Nama lengkap" },
-  { input: document.getElementById("kontakEmail"), error: document.getElementById("kontakEmailError"), label: "Alamat email" },
+  { input: document.getElementById("kontakContact"), error: document.getElementById("kontakContactError"), label: "Email/Notelp" },
   { input: document.getElementById("kontakSubjek"), error: document.getElementById("kontakSubjekError"), label: "Subjek" },
   { input: document.getElementById("kontakPesan"), error: document.getElementById("kontakPesanError"), label: "Pesan" }
 ];
 
 function getKontakFieldError(input, label) {
+  if (input.id === "kontakContact") return getContactMethodError(input.value);
   if (input.value.trim() === "") return label + " wajib diisi.";
   if (input.id === "kontakNama" && input.value.trim().length < 3) {
     return "Nama lengkap minimal 3 karakter.";
-  }
-  if (input.type === "email" && !input.validity.valid) {
-    return "Masukkan alamat email yang valid.";
   }
   return "";
 }
@@ -347,8 +375,7 @@ kontakForm.addEventListener("submit", function (event) {
 
 const formReservasi = document.getElementById("formReservasi");
 const resNama = document.getElementById("resNama");
-const resEmail = document.getElementById("resEmail");
-const resTelepon = document.getElementById("resTelepon");
+const resContact = document.getElementById("resContact");
 const resPaket = document.getElementById("resPaket");
 const resJumlah = document.getElementById("resJumlah");
 const resBerangkat = document.getElementById("resBerangkat");
@@ -360,8 +387,7 @@ const resSummaryTotal = document.getElementById("resSummaryTotal");
 
 const reservasiFields = [
   { input: resNama, error: document.getElementById("resNamaError") },
-  { input: resEmail, error: document.getElementById("resEmailError") },
-  { input: resTelepon, error: document.getElementById("resTeleponError") },
+  { input: resContact, error: document.getElementById("resContactError") },
   { input: resPaket, error: document.getElementById("resPaketError") },
   { input: resJumlah, error: document.getElementById("resJumlahError") },
   { input: resBerangkat, error: document.getElementById("resBerangkatError") }
@@ -391,15 +417,7 @@ function getReservasiFieldError(input) {
     if (input.value.trim() === "") return "Nama lengkap wajib diisi.";
     if (input.value.trim().length < 3) return "Nama lengkap minimal 3 karakter.";
   }
-  if (input === resEmail) {
-    if (input.value.trim() === "") return "Email wajib diisi.";
-    if (!input.validity.valid) return "Masukkan alamat email yang valid.";
-  }
-  if (input === resTelepon) {
-    const nomor = input.value.trim();
-    if (nomor === "") return "Nomor telepon wajib diisi.";
-    if (!/^[\d+\-\s()]{8,20}$/.test(nomor)) return "Masukkan nomor telepon yang valid.";
-  }
+  if (input === resContact) return getContactMethodError(input.value);
   if (input === resPaket && input.value === "") {
     return "Silakan pilih paket wisata.";
   }
