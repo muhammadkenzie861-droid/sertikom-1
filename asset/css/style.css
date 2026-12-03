@@ -68,6 +68,13 @@ svg {
     transition: background-color .3s ease;
 }
 
+.brand-logo {
+    height: 36px;
+    width: 36px;
+    margin-right: .5rem;
+    vertical-align: middle;
+}
+
 .navbar-brand {
     margin-left: 4vw;
     color: var(--white);
