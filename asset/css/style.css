@@ -526,7 +526,8 @@ svg {
     border-radius: 20px;
     overflow: hidden;
     transition: 0.2s ease;
-    background: var(--card);
+    flex-direction: column;
+    background: var(--white);
 }
 .package-img {
     width: 100%;
@@ -540,10 +541,6 @@ svg {
 .packages {
     padding: clamp(3rem, 6vw, 6rem) 0;
     background: #dceaf3;
-}
-
-.packages-container {
-    width: 100%;
 }
 
 .packages-label {
@@ -572,12 +569,7 @@ svg {
     line-height: 1.7;
 }
 
-.package-card {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    background: var(--white);
-}
+
 
 .package-card:hover{
     transform: translateY(-8px);
@@ -629,13 +621,11 @@ svg {
     left: 14px;
     z-index: 2;
     gap: .4rem;
-    margin: 0;
     padding: .38rem .65rem;
     border-radius: 999px;
     color: var(--dark);
     background: rgba(255, 255, 255, .94);
     box-shadow: 0 6px 16px rgba(18, 59, 86, .12);
-    backdrop-filter: blur(8px);
     font-size: .78rem;
     font-weight: 800;
 }
